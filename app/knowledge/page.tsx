@@ -50,7 +50,7 @@ export default function KnowledgePage() {
       </section>
 
       <section className="legacy-page-width knowledge-list">
-        {articles.map((article) => (
+        {[...articles].reverse().map((article) => (
           <Link href={`/knowledge/${article.slug}`} className="knowledge-card" key={article.slug}>
             <Image src={article.cover.src} alt={article.cover.alt} width={article.cover.width} height={article.cover.height} />
             <div>

@@ -175,6 +175,11 @@ export const services = [
         href: "/knowledge/second-mortgage-documents",
         description: "分清初步諮詢與正式抵押權設定文件，並了解權狀、謄本、既有房貸與順位重點。",
       },
+      {
+        title: "房屋二胎費用有哪些？",
+        href: "/knowledge/second-mortgage-costs",
+        description: "拆解利息、地政規費、書狀費、服務費與總成本，簽約前先看懂費用明細。",
+      },
     ],
     legacy: {
       subtitle: "輕鬆借簡單還，讓您安心貸超放心",
