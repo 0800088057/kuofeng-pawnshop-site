@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="kf-footer bg-white">
       <div className="mx-auto grid max-w-[1180px] gap-8 px-4 py-10 md:grid-cols-[1.15fr_.85fr_.85fr]">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3 rounded-2xl bg-white/95 px-3 py-2 shadow-sm" aria-label="回到國豐當舖首頁">
+          <Link href="/" className="inline-flex items-center gap-3 rounded-2xl bg-white/95 px-3 py-2 shadow-sm" aria-label="回到國豐融資首頁">
             <Image
               src="/assets/legacy-web02/i25.png"
               alt=""
@@ -17,14 +17,16 @@ export function Footer() {
               className="h-11 w-auto object-contain drop-shadow-[0_4px_10px_rgba(18,132,171,.22)]"
             />
             <span className="relative flex whitespace-nowrap leading-none">
-              <span className="text-[20px] font-black tracking-[-.03em] text-brand-blue">國豐當舖</span>
+              <span className="text-[20px] font-black tracking-normal text-brand-blue">{siteConfig.name}</span>
               <span className="absolute -bottom-2 left-0 h-[3px] w-[82px] rounded-full bg-gradient-to-r from-brand-blue via-sky-300 to-[#f2b84b]" />
             </span>
           </Link>
           <p className="mt-4 max-w-md text-sm font-bold leading-7">
-            國豐當舖位於台北市大同區，提供汽車借款、房屋二胎、支票借款、工商融資與萬物質借諮詢。實際條件、利息與費用以現場評估及契約為準。
+            國豐融資位於台北市大同區，提供汽車借款、房屋二胎、支票借款、工商融資與萬物質借諮詢。實際條件、利息與費用以現場評估及契約為準。
           </p>
           <div className="mt-5 grid gap-2 text-sm font-black">
+            <p>服務品牌：{siteConfig.name}｜登記名稱：{siteConfig.legalName}</p>
+            <p>統一編號：{siteConfig.taxId}</p>
             <a href={`tel:${siteConfig.phone}`} className="inline-flex items-center gap-2">
               <Phone className="h-4 w-4" />
               {siteConfig.phone}
@@ -52,7 +54,7 @@ export function Footer() {
         <div>
           <h2 className="text-base font-black text-white">快速聯絡</h2>
           <a href={siteConfig.lineUrl} className="mt-4 inline-grid justify-items-center gap-2 rounded-2xl bg-white/10 p-4 text-sm font-black">
-            <Image src={siteConfig.lineQrImage} alt={`國豐當舖 LINE ${siteConfig.lineId}`} width={132} height={132} className="rounded-xl bg-white" />
+            <Image src={siteConfig.lineQrImage} alt={`國豐融資 LINE ${siteConfig.lineId}`} width={132} height={132} className="rounded-xl bg-white" />
             LINE {siteConfig.lineId}
           </a>
         </div>

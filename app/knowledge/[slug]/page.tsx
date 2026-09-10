@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BrandedArticleImage } from "@/components/BrandedArticleImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle, Phone } from "lucide-react";
@@ -30,7 +31,7 @@ const articleContexts: Record<string, ArticleContext> = {
     serviceDescription: "查看文件、流程、費用與常見評估情境。",
     ctaEyebrow: "先確認再辦理",
     ctaTitle: "想先確認車況與可評估方向？",
-    ctaDescription: "可先準備行照正本、車主雙證件與既有貸款資訊，透過電話或 LINE 說明需求，再由國豐當舖協助確認後續評估方式。",
+    ctaDescription: "可先準備行照正本、車主雙證件與既有貸款資訊，透過電話或 LINE 說明需求，再由國豐融資協助確認後續評估方式。",
   },
   房屋二胎: {
     readingFocus: "房屋權屬、既有貸款、文件與費用",
@@ -40,14 +41,14 @@ const articleContexts: Record<string, ArticleContext> = {
     serviceDescription: "查看房屋條件、常見文件、流程與契約提醒。",
     ctaEyebrow: "先整理房屋資料",
     ctaTitle: "想先確認房屋條件與可評估方向？",
-    ctaDescription: "可先整理房屋地址、權屬資料、既有房貸餘額與資金用途，透過電話、LINE 或線上表單說明，再由國豐當舖協助確認後續評估方式。",
+    ctaDescription: "可先整理房屋地址、權屬資料、既有房貸餘額與資金用途，透過電話、LINE 或線上表單說明，再由國豐融資協助確認後續評估方式。",
   },
   借款比較: {
     readingFocus: "申辦條件、費用、速度與適用情境",
     serviceScope: "依擔保品與服務項目分別評估",
     ctaEyebrow: "先釐清需求",
     ctaTitle: "不確定哪一種方式適合？",
-    ctaDescription: "可先說明資金用途、可提供的文件或擔保品，以及預計還款安排，再由國豐當舖協助整理可比較的方向。",
+    ctaDescription: "可先說明資金用途、可提供的文件或擔保品，以及預計還款安排，再由國豐融資協助整理可比較的方向。",
   },
   合規提醒: {
     readingFocus: "合法立案、費用、契約與查證方式",
@@ -64,7 +65,7 @@ function getArticleContext(article: Article): ArticleContext {
     serviceScope: "依服務項目與個案條件評估",
     ctaEyebrow: "先確認再辦理",
     ctaTitle: "想先確認可評估方向？",
-    ctaDescription: "可先透過電話、LINE 或線上表單說明需求與目前條件，再由國豐當舖協助確認需要準備的資料。",
+    ctaDescription: "可先透過電話、LINE 或線上表單說明需求與目前條件，再由國豐融資協助確認需要準備的資料。",
   };
   const categoryContext = articleContexts[article.category] ?? fallback;
 
@@ -92,7 +93,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: article.title,
     description: article.description,
     path: `/knowledge/${article.slug}`,
-    image: article.cover.src,
+    image: `/brand-share/${article.slug}`,
     type: "article",
   });
 }
@@ -123,8 +124,8 @@ export default async function KnowledgeArticlePage({ params }: PageProps) {
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    image: new URL(article.cover.src, siteConfig.url).toString(),
-    thumbnailUrl: new URL(article.cover.src, siteConfig.url).toString(),
+    image: new URL(`/brand-share/${article.slug}`, siteConfig.url).toString(),
+    thumbnailUrl: new URL(`/brand-share/${article.slug}`, siteConfig.url).toString(),
     datePublished: article.date,
     dateModified: modifiedDate,
     inLanguage: "zh-TW",
@@ -219,8 +220,7 @@ export default async function KnowledgeArticlePage({ params }: PageProps) {
           {article.reviewedDate ? <span>內容檢視：{article.reviewedDate}</span> : null}
         </div>
         <div className="knowledge-article__cover-frame">
-          <Image className="knowledge-article__cover" src={article.cover.src} alt={article.cover.alt} width={article.cover.width} height={article.cover.height} priority />
-          {article.cover.brandFooter ? <span className="knowledge-article__cover-brand">{article.cover.brandFooter}</span> : null}
+          <BrandedArticleImage {...article.cover} priority />
         </div>
         <div className="knowledge-article__meta">
           <span>主題：{article.category}</span>
@@ -280,8 +280,7 @@ export default async function KnowledgeArticlePage({ params }: PageProps) {
               ) : null}
               {section.image ? (
                 <div className="knowledge-inline-image-frame">
-                  <Image className="knowledge-inline-image" src={section.image.src} alt={section.image.alt} width={section.image.width} height={section.image.height} />
-                  {section.image.brandFooter ? <span className="knowledge-inline-image-brand">{section.image.brandFooter}</span> : null}
+                  <BrandedArticleImage {...section.image} />
                 </div>
               ) : null}
             </section>
@@ -300,7 +299,7 @@ export default async function KnowledgeArticlePage({ params }: PageProps) {
           <section className="knowledge-disclaimer">
             <h2>申辦前提醒</h2>
             <p>
-              本文為一般資訊整理，不構成借款承諾或核准保證。實際借款金額、利息、費用、期限與契約條件，均以國豐當舖現場評估、相關規範與雙方契約為準。
+              本文為一般資訊整理，不構成借款承諾或核准保證。實際借款金額、利息、費用、期限與契約條件，均以國豐融資現場評估、相關規範與雙方契約為準。
             </p>
           </section>
 
@@ -363,8 +362,8 @@ export default async function KnowledgeArticlePage({ params }: PageProps) {
                 <Link href="/contact">填寫線上表單</Link>
               </div>
             </div>
-            <Link href={siteConfig.lineUrl} className="knowledge-cta__qr" aria-label={`加入國豐當舖 LINE ${siteConfig.lineId}`}>
-              <Image src={siteConfig.lineQrImage} alt={`國豐當舖 LINE ${siteConfig.lineId}`} width={180} height={180} />
+            <Link href={siteConfig.lineUrl} className="knowledge-cta__qr" aria-label={`加入國豐融資 LINE ${siteConfig.lineId}`}>
+              <Image src={siteConfig.lineQrImage} alt={`國豐融資 LINE ${siteConfig.lineId}`} width={180} height={180} />
               <span>LINE {siteConfig.lineId}</span>
             </Link>
           </section>

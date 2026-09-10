@@ -1,0 +1,52 @@
+.frame {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.frame.frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--image-ratio);
+  object-fit: contain;
+}
+
+.frame > .brand {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--footer-height, 13%);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #073d83;
+  color: #fff;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@supports (font-size: 1cqw) {
+  .frame > .brand { font-size: min(4cqw, 36px); }
+}
+
+.frame > .append {
+  position: static;
+  height: auto;
+  padding: 1.2% 0;
+}
+
+.frame > .center {
+  left: 29%;
+  right: 29%;
+  height: 10%;
+}

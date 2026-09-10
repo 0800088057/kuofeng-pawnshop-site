@@ -27,6 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         "@type": ["PawnShop", "FinancialService"],
         "@id": businessId,
         name: siteConfig.name,
+        legalName: siteConfig.legalName,
+        alternateName: siteConfig.legalName,
         url: siteConfig.url,
         image: new URL("/assets/ui/kf-hero-banner.webp", siteConfig.url).toString(),
         logo: new URL("/assets/legacy-web02/i25.png", siteConfig.url).toString(),
@@ -59,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "國豐當舖服務項目",
+          name: "國豐融資服務項目",
           itemListElement: ["汽車借款", "房屋二胎", "支票借款", "工商融資", "代償諮詢", "萬物質借"].map((name) => ({
             "@type": "Offer",
             itemOffered: {

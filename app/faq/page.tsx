@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   title: "常見問題",
-  description: "國豐當舖常見問題，包含汽車借款、房屋二胎、支票貼現、應備資料、利息費用與 LINE 聯絡方式。",
+  description: "國豐融資常見問題，包含汽車借款、房屋二胎、支票貼現、應備資料、利息費用與 LINE 聯絡方式。",
   path: "/faq",
 });
 
@@ -34,7 +34,7 @@ export default function FAQPage() {
         <div className="modern-faq-page__cta mt-10">
           <div>
             <h2>還是不確定適合哪一項？</h2>
-            <p>可先留下需求與物件狀況，國豐當舖會依實際資料協助您確認可評估方向。</p>
+            <p>可先留下需求與物件狀況，國豐融資會依實際資料協助您確認可評估方向。</p>
           </div>
           <Link href="/contact">
             前往諮詢

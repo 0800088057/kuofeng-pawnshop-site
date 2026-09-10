@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   title: "借款流程",
-  description: "國豐當舖借款流程：電話或線上諮詢、條件資料確認、現場評估與簽約撥款。",
+  description: "國豐融資借款流程：電話或線上諮詢、條件資料確認、現場評估與簽約撥款。",
   path: "/process",
 });
 

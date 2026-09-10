@@ -4,6 +4,7 @@ import { ArrowRight, Building2, CheckCircle2, Clock3, MapPin, MessageCircle, Pho
 import { articles } from "@/data/articles";
 import { documentChecklist, safetyNotes, scenarioGuides } from "@/data/content";
 import { siteConfig } from "@/data/site";
+import { BrandedArticleImage } from "@/components/BrandedArticleImage";
 
 const homeServices = [
   {
@@ -73,7 +74,7 @@ export default function HomePage() {
             <p className="modern-eyebrow">台北大同區合法當舖｜統編 {siteConfig.taxId}</p>
             <h1 id="home-heading">一通電話，先把週轉問題說清楚</h1>
             <p>
-              國豐當舖提供汽車借款、房屋二胎、支票借款、工商融資與萬物質借等諮詢。額度、利息、費用與結果以現場評估及契約為準。
+              國豐融資由依法登記的國豐當舖營運，提供汽車借款、房屋二胎、支票貼現、工商融資與萬物質借諮詢。額度、利息、費用與結果以現場評估及契約為準。
             </p>
             <div className="modern-hero__actions">
               <a href={`tel:${siteConfig.phone}`}>
@@ -111,7 +112,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="modern-hero__visual">
-            <Image src="/assets/legacy-web02/i25.png" alt="國豐當舖錢鈔人" width={360} height={335} priority />
+            <Image src="/assets/legacy-web02/i25.png" alt="國豐融資錢鈔人" width={360} height={335} priority />
           </div>
         </div>
       </section>
@@ -137,10 +138,10 @@ export default function HomePage() {
       <section className="modern-principles">
         <div className="modern-page modern-principles__grid">
           <div>
-            <p className="modern-eyebrow">About Kuofeng</p>
+            <p className="modern-eyebrow">國豐融資</p>
             <h2>以誠信為經營原則，讓需求先被正確評估</h2>
             <p>
-              國豐當舖成立於民國 77 年，長期服務台北大同區在地客戶。每一筆需求先從條件確認開始，協助您理解可行方向與契約內容。
+              國豐融資是國豐當舖的對外服務品牌，登記名稱維持不變。國豐當舖成立於民國 77 年，是位於台北大同區的合法實體當舖，並非銀行或一般融資公司。每一筆需求先從條件確認開始，協助您理解可行方向、利息費用與契約內容。
             </p>
           </div>
           <div className="modern-principle-list">
@@ -203,7 +204,7 @@ export default function HomePage() {
         <div className="modern-knowledge__grid">
           {articles.slice(0, 3).map((article) => (
             <Link href={`/knowledge/${article.slug}`} className="modern-knowledge-card" key={article.slug}>
-              <Image src={article.cover.src} alt={article.cover.alt} width={article.cover.width} height={article.cover.height} />
+              <BrandedArticleImage {...article.cover} />
               <div>
                 <span>{article.category}</span>
                 <time dateTime={article.date}>{article.date}</time>
@@ -277,14 +278,14 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-          <Image src="/assets/legacy-web02/in_b03.png" alt="國豐當舖公益角色" width={550} height={390} />
+          <Image src="/assets/legacy-web02/in_b03.png" alt="國豐融資公益角色" width={550} height={390} />
         </div>
       </section>
 
       <section className="modern-contact modern-page">
         <div className="modern-contact__info">
-          <a href={siteConfig.lineUrl} className="modern-contact__line-qr" aria-label={`加入國豐當舖 LINE ${siteConfig.lineId}`}>
-            <Image src={siteConfig.lineQrImage} alt={`國豐當舖 LINE 官方帳號 ${siteConfig.lineId} QR Code`} width={240} height={240} />
+          <a href={siteConfig.lineUrl} className="modern-contact__line-qr" aria-label={`加入國豐融資 LINE ${siteConfig.lineId}`}>
+            <Image src={siteConfig.lineQrImage} alt={`國豐融資 LINE 官方帳號 ${siteConfig.lineId} QR Code`} width={240} height={240} />
             <span>LINE {siteConfig.lineId}</span>
           </a>
           <div>
@@ -307,7 +308,7 @@ export default function HomePage() {
           </div>
         </div>
         <iframe
-          title="國豐當舖地圖"
+          title="國豐融資地圖"
           src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%90%8C%E5%8D%80%E6%B0%91%E6%97%8F%E8%A5%BF%E8%B7%AF78%E8%99%9F1%E6%A8%93&output=embed"
           loading="lazy"
         />

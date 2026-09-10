@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/validation";
+import { siteConfig } from "@/data/site";
 
 const resendEndpoint = "https://api.resend.com/emails";
 const turnstileEndpoint = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -59,14 +60,14 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.FORM_NOTIFICATION_EMAIL;
-  const fromEmail = process.env.FORM_FROM_EMAIL || "國豐當舖表單 <onboarding@resend.dev>";
+  const fromEmail = (process.env.FORM_FROM_EMAIL || `${siteConfig.name}表單 <onboarding@resend.dev>`).replaceAll(siteConfig.legalName, siteConfig.name);
 
   if (!apiKey || !toEmail) {
     return NextResponse.json({ message: "表單通知尚未設定完成，請改用電話或 LINE 聯絡。" }, { status: 503 });
   }
 
   const emailBody = [
-    "國豐當舖網站收到新的諮詢表單：",
+    "國豐融資網站收到新的諮詢表單：",
     "",
     `姓名：${data.name}`,
     `電話：${data.phone}`,
@@ -85,7 +86,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from: fromEmail,
       to: [toEmail],
-      subject: `國豐當舖網站諮詢：${data.name} / ${data.service}`,
+      subject: `國豐融資網站諮詢：${data.name} / ${data.service}`,
       text: emailBody,
     }),
   });

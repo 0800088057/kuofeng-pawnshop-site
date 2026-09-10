@@ -108,7 +108,7 @@ export function ContactForm() {
         <div>
           <p className="text-sm font-black tracking-[0.18em] text-brand-blue">已收到資料</p>
           <h2 className="mt-2 text-3xl font-black text-brand-deep">感謝您的諮詢</h2>
-          <p className="mx-auto mt-3 max-w-md text-base font-bold leading-8 text-slate-600">{statusMessage} 國豐當舖會依營業時間回覆；若希望立即確認，歡迎直接來電或加入 LINE。</p>
+          <p className="mx-auto mt-3 max-w-md text-base font-bold leading-8 text-slate-600">{statusMessage} 國豐融資會依營業時間回覆；若希望立即確認，歡迎直接來電或加入 LINE。</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <a href={`tel:${siteConfig.phone}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-5 py-3 text-sm font-black text-white">
@@ -162,7 +162,7 @@ export function ContactForm() {
             className="mt-1 h-4 w-4 shrink-0 accent-brand-blue"
           />
           <span>
-            我已閱讀並同意<a href="/privacy" className="mx-1 text-brand-blue underline underline-offset-2">隱私權與個資蒐集告知</a>，同意國豐當舖為回覆本次諮詢而處理所填資料。
+            我已閱讀並同意<a href="/privacy" className="mx-1 text-brand-blue underline underline-offset-2">隱私權與個資蒐集告知</a>，同意國豐融資之營運者「國豐當舖」為回覆本次諮詢而處理所填資料。
           </span>
         </span>
         {errors.consent ? <span className="text-sm text-red-600">{errors.consent}</span> : null}

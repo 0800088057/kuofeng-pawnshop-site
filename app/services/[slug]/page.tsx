@@ -231,7 +231,7 @@ export default async function ServicePage({ params }: PageProps) {
 
           <div className="legacy-service-cta">
             <h2>想了解{service.title}是否適合？</h2>
-            <p>請先來電或留下資料，國豐當舖會依您的實際條件說明可評估方向。實際額度、利息、費用與結果以現場評估及契約為準。</p>
+            <p>請先來電或留下資料，國豐融資會依您的實際條件說明可評估方向。實際額度、利息、費用與結果以現場評估及契約為準。</p>
             <div>
               <a href={`tel:${siteConfig.phone}`}>
                 <Phone className="h-5 w-5" />

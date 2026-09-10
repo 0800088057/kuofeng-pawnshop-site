@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandedArticleImage } from "@/components/BrandedArticleImage";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, ShieldCheck } from "lucide-react";
 import { articles } from "@/data/articles";
@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   title: "當舖知識庫",
-  description: "國豐當舖整理汽車借款、房屋二胎、支票借款、工商融資與萬物質借常見問題，協助您在申辦前先看懂文件、流程、費用與注意事項。",
+  description: "國豐融資整理汽車借款、房屋二胎、支票借款、工商融資與萬物質借常見問題，協助您在申辦前先看懂文件、流程、費用與注意事項。",
   path: "/knowledge",
 });
 
@@ -52,7 +52,7 @@ export default function KnowledgePage() {
       <section className="legacy-page-width knowledge-list">
         {[...articles].reverse().map((article) => (
           <Link href={`/knowledge/${article.slug}`} className="knowledge-card" key={article.slug}>
-            <Image src={article.cover.src} alt={article.cover.alt} width={article.cover.width} height={article.cover.height} />
+            <BrandedArticleImage {...article.cover} />
             <div>
               <span>{article.category}</span>
               <time dateTime={article.date}>{article.date}</time>

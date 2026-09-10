@@ -36,7 +36,7 @@ export function Header() {
             priority
           />
           <span className="relative flex items-baseline whitespace-nowrap leading-none">
-            <span className="text-[18px] font-black tracking-[-.03em] text-brand-blue md:text-[21px]">國豐當舖</span>
+            <span className="text-[18px] font-black tracking-normal text-brand-blue md:text-[21px]">{siteConfig.name}</span>
             <span className="absolute -bottom-2 left-0 h-[3px] w-[76px] rounded-full bg-gradient-to-r from-brand-blue via-sky-300 to-[#f2b84b] md:w-[88px]" />
           </span>
         </Link>

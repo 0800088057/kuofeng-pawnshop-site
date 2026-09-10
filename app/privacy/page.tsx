@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   title: "隱私權與個資蒐集告知",
-  description: "國豐當舖網站諮詢表單的個人資料蒐集、處理與利用說明。",
+  description: "國豐融資網站諮詢表單的個人資料蒐集、處理與利用說明。",
   path: "/privacy",
 });
 
@@ -14,12 +14,12 @@ export default function PrivacyPage() {
       <p className="text-sm font-black tracking-[0.18em] text-brand-blue">PRIVACY</p>
       <h1 className="mt-3 text-3xl font-black text-brand-deep md:text-5xl">隱私權與個資蒐集告知</h1>
       <p className="mt-5 max-w-3xl text-base font-bold leading-8 text-slate-600">
-        國豐當舖重視您的個人資料。本頁說明您透過本網站送出諮詢表單時，資料將如何被使用。若您不同意本告知內容，請改以電話或 LINE 先行詢問。
+        國豐融資重視您的個人資料。本頁說明您透過本網站送出諮詢表單時，資料將如何被使用。若您不同意本告知內容，請改以電話或 LINE 先行詢問。
       </p>
 
       <div className="mt-10 grid max-w-4xl gap-6">
         <PrivacySection title="蒐集者與聯絡方式">
-          <p>{siteConfig.name}，統一編號 {siteConfig.taxId}，地址：{siteConfig.address}，電話：{siteConfig.phone}。</p>
+          <p>本網站以「{siteConfig.name}」為對外服務品牌，由「{siteConfig.legalName}」營運及蒐集個人資料。登記名稱並未變更，統一編號 {siteConfig.taxId}，地址：{siteConfig.address}，電話：{siteConfig.phone}。</p>
         </PrivacySection>
         <PrivacySection title="蒐集目的與資料類型">
           <p>本網站僅為回覆諮詢、說明服務內容、安排聯絡與保留必要客服紀錄而蒐集資料。表單可能蒐集姓名、電話、需求項目及您主動填寫的備註內容。</p>
