@@ -197,16 +197,23 @@ export default async function ServicePage({ params }: PageProps) {
             </div>
           </section>
 
-          <section className="service-faq">
+          <section id="service-faq" className="service-faq">
             <div className="service-section-heading">
               <p>FAQ</p>
               <h2>{service.title}常見問題</h2>
             </div>
             <div className="service-faq__list">
-              {service.faqs.map(([question, answer]) => (
+              {service.faqs.map(([question, answer, articleHref, articleLabel]) => (
                 <details key={question}>
                   <summary>{question}</summary>
                   <p>{answer}</p>
+                  {articleHref && articleLabel ? (
+                    <p>
+                      <Link href={articleHref} className="font-semibold underline underline-offset-4">
+                        {articleLabel}
+                      </Link>
+                    </p>
+                  ) : null}
                 </details>
               ))}
             </div>
